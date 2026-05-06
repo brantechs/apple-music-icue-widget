@@ -1,0 +1,19 @@
+﻿bin/
+obj/
+.vs/
+.vscode/.vs/
+*.user
+*.suo
+*.log
+
+# local backups
+*.bak
+Program.before-*.cs.bak
+
+# packaged artifacts
+dist/
+*.icuewidget
+
+# OS
+.DS_Store
+Thumbs.db
