@@ -1,4 +1,105 @@
 const API_BASE = "http://127.0.0.1:8765";
+
+document.getElementById("app-root").innerHTML = `
+  <main class="app">
+    <section class="player-view" id="playerView">
+      <div class="panel">
+        <div class="jacket" id="jacket">
+          <img id="artwork" class="artwork" alt="Artwork" />
+          <span id="jacketFallback" class="jacket-fallback">♪</span>
+        </div>
+
+        <section class="content">
+          <div class="title" id="title">取得待機中</div>
+
+          <button type="button" class="artist artist-button" id="artist">
+            Apple Musicで何か再生してください
+          </button>
+
+          <div class="album" id="album">Now Playing</div>
+
+          <div class="progress-area">
+            <div class="progress-time">
+              <span id="positionText">0:00</span>
+              <span id="endText">0:00</span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill" id="progressFill"></div>
+            </div>
+          </div>
+
+          <div class="controls">
+            <button id="volumeToggle" class="icon-button side" title="Volume" aria-label="Volume">
+              <span class="icon-mask icon-volume"></span>
+            </button>
+
+            <button id="moreToggle" class="icon-button side" title="More" aria-label="More">
+              <span class="icon-mask icon-more"></span>
+            </button>
+
+            <button id="previous" class="icon-button transport" title="Previous" aria-label="Previous">
+              <span class="icon-mask icon-previous"></span>
+            </button>
+
+            <button id="playPause" class="icon-button play main" title="Play/Pause" aria-label="Play/Pause">
+              <span id="playPauseIcon" class="icon-mask icon-pause"></span>
+            </button>
+
+            <button id="next" class="icon-button transport" title="Next" aria-label="Next">
+              <span class="icon-mask icon-next"></span>
+            </button>
+
+            <button id="lyricsToggle" class="icon-button side" title="Lyrics" aria-label="Lyrics">
+              <span class="icon-mask icon-lyrics"></span>
+            </button>
+
+            <button id="queueToggle" class="icon-button side" title="Queue" aria-label="Queue">
+              <span class="icon-mask icon-queue"></span>
+            </button>
+
+            <span class="status" id="status">connecting...</span>
+          </div>
+
+          <div class="popover-row">
+            <div class="volume-popover" id="volumePopover">
+              <input id="volumeSlider" type="range" min="0" max="100" value="50" />
+              <div class="volume-text" id="volumeText">50%</div>
+            </div>
+
+            <div class="more-popover" id="morePopover">
+              <div class="popover-title">More</div>
+              <div class="popover-text">追加メニューは今後実装予定です。</div>
+            </div>
+
+            <div class="lyrics-popover" id="lyricsPopover">
+              <div class="popover-title">Lyrics</div>
+              <div class="popover-text">歌詞表示は今後実装予定です。</div>
+            </div>
+
+            <div class="queue-popover" id="queuePopover">
+              <div class="popover-title">Queue</div>
+              <div class="popover-text">現在の構成では Apple Music の再生キュー取得は未対応です。</div>
+            </div>
+          </div>
+
+          <div class="source" id="source">127.0.0.1:8765</div>
+        </section>
+      </div>
+    </section>
+
+    <section class="artist-view" id="artistView" hidden>
+      <div class="artist-page">
+        <header class="artist-header">
+          <button id="backToPlayer" class="back-button" type="button" aria-label="Back">
+            <span class="icon-mask icon-back"></span>
+          </button>
+          <div class="artist-name" id="artistPageName">Artist</div>
+        </header>
+        <section class="song-list" id="songList"></section>
+      </div>
+    </section>
+  </main>
+`;
 const playerView = document.getElementById("playerView");
 const artistView = document.getElementById("artistView");
 
@@ -402,8 +503,8 @@ async function refreshNowPlaying() {
     const data = await response.json();
 
     if (!data.hasSession) {
-      titleEl.textContent = "譛ｪ蜀咲函";
-      artistEl.textContent = "Apple Music縺ｧ菴輔°蜀咲函縺励※縺上□縺輔＞";
+      titleEl.textContent = "未再生";
+      artistEl.textContent = "Apple Musicで何か再生してください";
       albumEl.textContent = "No active media session";
       statusEl.textContent = "idle";
       sourceEl.textContent = "";
@@ -475,7 +576,7 @@ async function refreshNowPlaying() {
       lastArtworkKey = "";
     }
   } catch (error) {
-    titleEl.textContent = "JS繧ｨ繝ｩ繝ｼ";
+    titleEl.textContent = "JSエラー";
     artistEl.textContent = String(error);
     albumEl.textContent = "";
     statusEl.textContent = "error";
@@ -545,7 +646,7 @@ async function showArtistView(artistName, push = true) {
   playerView.hidden = true;
   artistView.hidden = false;
   artistPageName.textContent = artistName;
-  songList.innerHTML = `<div class="empty">隱ｭ縺ｿ霎ｼ縺ｿ荳ｭ...</div>`;
+  songList.innerHTML = `<div class="empty">読み込み中...</div>`;
 
   if (push) {
     history.pushState({}, "", `/artist?name=${encodeURIComponent(artistName)}`);
@@ -558,8 +659,9 @@ async function showArtistView(artistName, push = true) {
     if (!data.ok || !data.songs || data.songs.length === 0) {
       songList.innerHTML = `
         <div class="empty">
-          譖ｲ荳隕ｧ繧貞叙蠕励〒縺阪∪縺帙ｓ縺ｧ縺励◆縲・br>
-          繧｢繝ｼ繝・ぅ繧ｹ繝亥錐縺ｮ陦ｨ險倥ｆ繧後√∪縺溘・iTunes Search API蛛ｴ縺ｮ讀懃ｴ｢邨先棡荳崎ｶｳ縺ｮ蜿ｯ閭ｽ諤ｧ縺後≠繧翫∪縺吶・        </div>
+          曲一覧を取得できませんでした。<br>
+          アーティスト名の表記ゆれ、またはiTunes Search API側の検索結果不足の可能性があります。
+        </div>
       `;
       return;
     }
@@ -578,7 +680,7 @@ async function showArtistView(artistName, push = true) {
       bindTap(card, () => openSong(card));
     });
   } catch (error) {
-    songList.innerHTML = `<div class="empty">譖ｲ荳隕ｧ縺ｮ蜿門ｾ励↓螟ｱ謨励＠縺ｾ縺励◆縲・/div>`;
+    songList.innerHTML = `<div class="empty">曲一覧の取得に失敗しました。</div>`;
   }
 }
 

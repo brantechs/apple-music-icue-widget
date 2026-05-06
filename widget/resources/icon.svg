@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
-  <rect width="256" height="256" rx="56" fill="#111"/>
-  <circle cx="128" cy="128" r="86" fill="#ff2d55" opacity=".92"/>
-  <path d="M112 72v92a26 26 0 1 1-16-24V88l72-16v76a26 26 0 1 1-16-24V92z" fill="#fff"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <rect x="8" y="8" width="112" height="112" rx="24" stroke="#FFFFFF" stroke-width="10"/>
+  <path d="M34 36h14l16 45 16-45h14L82 94H68L34 36Z" fill="#FFFFFF"/>
+  <title>CLI-smoke icon</title>
 </svg>

@@ -3,7 +3,7 @@
   "id": "com.brantechs.apple-music-nowplaying",
   "name": "Apple Music Now Playing",
   "description": "Apple Music for Windows Now Playing panel for CORSAIR XENEON EDGE.",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "preview_icon": "resources/icon.svg",
   "min_framework_version": "1.0.0",
   "os": [

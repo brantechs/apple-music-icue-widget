@@ -1,1 +1,13 @@
-{}
+{
+  "CLI-smoke": "CLI-smoke",
+  "Layout": "Layout",
+  "Widget Personalization": "Widget Personalization",
+  "Headline": "Headline",
+  "Subtitle": "Subtitle",
+  "Show Subtitle": "Show Subtitle",
+  "Text Color": "Text Color",
+  "Accent Color": "Accent Color",
+  "Background": "Background",
+  "Transparency": "Transparency",
+  "Hello World": "Hello World"
+}
