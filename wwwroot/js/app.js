@@ -1,4 +1,4 @@
-﻿const playerView = document.getElementById("playerView");
+const playerView = document.getElementById("playerView");
 const artistView = document.getElementById("artistView");
 
 const titleEl = document.getElementById("title");
@@ -325,10 +325,15 @@ async function seekTo(positionSeconds) {
 function getSeekSecondsFromEvent(event) {
   const rect = progressTrackEl.getBoundingClientRect();
 
-  const clientX =
-    event.clientX ??
-    event.touches?.[0]?.clientX ??
-    event.changedTouches?.[0]?.clientX;
+  let clientX = event.clientX;
+
+  if (clientX === undefined && event.touches && event.touches.length > 0) {
+    clientX = event.touches[0].clientX;
+  }
+
+  if (clientX === undefined && event.changedTouches && event.changedTouches.length > 0) {
+    clientX = event.changedTouches[0].clientX;
+  }
 
   if (clientX === undefined || rect.width <= 0) {
     return latestPositionSeconds;
